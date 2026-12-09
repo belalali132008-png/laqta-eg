@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لقطة | ترشيحات إلكترونيات من أمازون مصر</title>
+<meta name="claude:search" content="لقطة: موقع عربي لترشيح الإلكترونيات والجادجتس من أمازون مصر. بحث بالاسم وفلترة بالقسم والفئة السعرية، بتصميم أبيض وأسود وبرتقالي. موقع أفلييت.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#fff;--soft:#f1f0ee;--ink:#111;--card:#0a0a0a;--acc:#b15f2c;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--soft:#222;--ink:#f3f3f3;--card:#1c1c1c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121212;--soft:#222;--ink:#f3f3f3;--card:#1c1c1c;color-scheme:dark}
+*{box-sizing:inherit;margin:0;padding:0}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.w{max-width:70rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(2rem,6vw,3.8rem);font-weight:800;line-height:1.35;margin:2.5rem 0 1rem;max-width:18ch}
+input{width:100%;font:inherit;padding:1rem 1.5rem;border:2px solid transparent;border-radius:99px;background:var(--soft);color:var(--ink)}
+input:focus{border-color:var(--acc);outline:0}
+.f{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+button{font:inherit;border:0;border-radius:99px;padding:.35rem 1.1rem;background:var(--soft);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:2rem}
+article{background:var(--card);color:#fff;border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+article h2{font-size:1.35rem}article p{color:#bbb;flex:1}
+article small{color:#e39a68}
+article a{background:#fff;color:#111;text-align:center;text-decoration:none;border-radius:99px;padding:.55rem;font-weight:600}
+footer{margin-top:3rem;border-top:1px solid var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="w">
+<strong>لقطة</strong>
+<h1>اختار الجادجت المناسب قبل ما تشتري</h1>
+<input id="q" type="search" placeholder="دوّر على سماعة، ساعة، باور بانك…" aria-label="بحث">
+<div class="f" id="cats"></div>
+<div class="f" id="tiers"></div>
+<div id="grid" aria-live="polite"></div>
+</main>
+<footer class="w">إفصاح: كشريك في برنامج أمازون، بنكسب من عمليات الشراء المؤهلة من غير أي تكلفة إضافية عليك. السعر والتوفر حسب صفحة المنتج على أمازون.</footer>
+<script>
+// حط كود الأفلييت بتاعك هنا
+const TAG='bello0cb-21';
+const P=[
+['سماعة CHOETECH BH-T83','سماعات','','سماعة بلوتوث بميكروفونات وعزل ضوضاء. راجع نوع العزل والمواصفات على صفحة المنتج.','earbuds choetech','https://link.amazon/B03SQKYcs'],
+['باور بانك Anker Zolo 20000 بقدرة 45W','شحن','','فيه كابلين USB-C مدمجين ومنفذ USB-C ومنفذ USB-A.','anker zolo 45w','https://www.amazon.eg/dp/B0DSZKKJTK'+(TAG?'?tag='+TAG:'')],
+['باور بانك Anker 20000 بقدرة 87W','شحن','','فيه كابل USB-C مدمج، وبيشحن لحد 3 أجهزة.','anker 87w','https://www.amazon.eg/dp/B0CXDXP8VR'+(TAG?'?tag='+TAG:'')],
+['سماعة بلوتوث للمبتدئين','سماعات','اقتصادي','ركز على راحة الأذن وعمر البطارية.','wireless earbuds'],
+['سماعة بعزل ضوضاء','سماعات','عالي','مناسبة للمواصلات والمذاكرة. جرّب تتأكد إن العزل نشط ANC.','noise cancelling headphones'],
+['ساعة ذكية','ساعات','متوسط','اتأكد إنها متوافقة مع موبايلك قبل الشراء.','smart watch'],
+['سوار رياضي','ساعات','اقتصادي','خفيف وبطاريته غالباً أطول من الساعة الذكية.','fitness band'],
+['باور بانك 20000','شحن','متوسط','دوّر على الشحن السريع ومخرج Type-C.','power bank 20000mah'],
+['شاحن GaN سريع','شحن','متوسط','صغير الحجم. قارن قدرته بالوات باللي جهازك بيدعمه.','gan charger 65w'],
+['ماوس جيمنج','جيمنج','اقتصادي','اختار الحجم المناسب لإيدك.','gaming mouse'],
+['كيبورد ميكانيكال','جيمنج','عالي','نوع السويتش بيحدد الصوت والإحساس.','mechanical keyboard']];
+const s={c:'الكل',t:'الكل'},$=id=>document.getElementById(id);
+function chips(el,k,list){list.forEach(v=>{const b=document.createElement('button');b.textContent=v==='الكل'?(k==='c'?'كل الأقسام':'كل الأسعار'):v;b.setAttribute('aria-pressed',v==='الكل');b.onclick=()=>{s[k]=v;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};el.append(b)})}
+function draw(){const q=$('q').value.trim().toLowerCase();
+const r=P.filter(p=>(s.c==='الكل'||p[1]===s.c)&&(s.t==='الكل'||p[2]===s.t)&&(p[0]+p[1]+p[4]).toLowerCase().includes(q));
+$('grid').innerHTML=r.map(p=>`<article><small>${p[1]}${p[2]?'، فئة '+p[2]:''}</small><h2>${p[0]}</h2><p>${p[3]}</p><a target="_blank" rel="sponsored nofollow noopener" href="${p[5]||'https://www.amazon.eg/s?k='+encodeURIComponent(p[4])+(TAG?'&tag='+encodeURIComponent(TAG):'')}">${p[5]?'شوف السعر على أمازون':'شوف الأسعار على أمازون'}</a></article>`).join('')||'<p>مفيش نتايج. جرّب كلمة تانية أو شيل الفلتر.</p>'}
+chips($('cats'),'c',['الكل','سماعات','ساعات','شحن','جيمنج']);
+chips($('tiers'),'t',['الكل','اقتصادي','متوسط','عالي']);
+$('q').oninput=draw;draw();
+</script>
+</body>
+</html>
