@@ -37,7 +37,7 @@ h1 mark{background:var(--yel);padding:0 .4rem;border-radius:.5rem;box-decoration
 .cats{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0 1rem}
 .cats button{font:inherit;font-weight:900;border:3px solid var(--ink);background:#fff;border-radius:99px;padding:.3rem 1.2rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.15s}
 .cats button[aria-pressed=true]{background:var(--acc);color:#fff;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-#count{font-weight:700;margin-bottom:1rem}
+#count{font-weight:700;margin-bottom:1rem}.compare-panel{display:none;border:3px solid var(--ink);border-radius:1rem;background:#fff;padding:1rem;margin:0 0 1.5rem;overflow:auto}.compare-panel.show{display:block}.compare-panel table{width:100%;border-collapse:collapse;min-width:28rem}.compare-panel th,.compare-panel td{border-bottom:1px solid #bbb;padding:.55rem;text-align:right;vertical-align:top}.compare-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.compare-head button,.compare-toggle{font:inherit;font-weight:900;border:2px solid var(--ink);border-radius:99px;background:#fff;padding:.35rem .8rem;cursor:pointer}.compare-head button{background:var(--yel)}.compare-toggle[aria-pressed=true]{background:var(--mint)}.compare-toggle{margin-top:.25rem}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));grid-auto-flow:dense;gap:1.2rem;padding:.5rem 0 3rem}
 .card{border:4px solid var(--ink);border-radius:1.6rem;background:var(--c);box-shadow:var(--sh);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;transition:.2s}
 .card:hover{transform:translateY(-6px) rotate(-1deg)}
@@ -71,6 +71,7 @@ footer{background:var(--ink);color:#ddd;padding:1.5rem 0;font-size:.88rem}
 <main class="w">
 <div class="cats" id="cats" role="group" aria-label="الأقسام"></div>
 <div id="count"></div>
+<section class="compare-panel" id="comparePanel" aria-live="polite"></section>
 <div id="grid" aria-live="polite"></div>
 <div class="how">
 <div><b>🔎 دوّر</b><br>اكتب اسم المنتج أو اختار قسم.</div>
@@ -105,11 +106,14 @@ const link=(p,t)=>`<a class="btn" target="_blank" rel="sponsored nofollow noopen
 const F=P[0];
 $('feat').innerHTML=`<span class="stk">ترشيحنا</span><div class="big" aria-hidden="true">${art(F)}</div><h2>${F.n}</h2><p>${F.d}</p>${link(F,'شوف السعر على أمازون')}`;
 let cur='الكل';
+const chosen=new Set();
+function toggleCompare(i){if(chosen.has(i))chosen.delete(i);else if(chosen.size<3)chosen.add(i);else{alert('تقدر تقارن 3 منتجات كحد أقصى. شيل منتج الأول.')}draw()}
+function renderCompare(){const box=$('comparePanel');const items=[...chosen].map(i=>P[i]);if(!items.length){box.classList.remove('show');box.innerHTML='';return}box.classList.add('show');box.innerHTML='<div class="compare-head"><strong>مقارنة المنتجات ('+items.length+'/3)</strong><button type="button" onclick="chosen.clear();draw()">مسح المقارنة</button></div><table><thead><tr><th>المواصفة</th>'+items.map(p=>'<th>'+p.n+'</th>').join('')+'</tr></thead><tbody><tr><th>القسم</th>'+items.map(p=>'<td>'+p.c+'</td>').join('')+'</tr><tr><th>الوصف</th>'+items.map(p=>'<td>'+p.d+'</td>').join('')+'</tr><tr><th>الشراء</th>'+items.map(p=>'<td><a href="'+p.u+'" target="_blank" rel="sponsored nofollow noopener">صفحة أمازون</a></td>').join('')+'</tr></tbody></table>'}
 ['الكل','سماعات','ساعات','شحن','جيمنج'].forEach(v=>{const b=document.createElement('button');b.textContent=v==='الكل'?'كل الأقسام':v;b.setAttribute('aria-pressed',v==='الكل');b.onclick=()=>{cur=v;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};$('cats').append(b)});
 function draw(){const q=$('q').value.trim().toLowerCase();
 const r=P.filter(p=>(cur==='الكل'||p.c===cur)&&(p.n+p.c+p.d).toLowerCase().includes(q));
 $('count').textContent=r.length+' منتج';
-$('grid').innerHTML=r.map(p=>`<article class="card${p.wide?' wide':''}" style="--c:${p.bg}"><div class="pic" aria-hidden="true">${art(p)}</div><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p>${link(p,'شوف السعر')}</article>`).join('')||'<p class="empty">مفيش نتايج. جرّب كلمة تانية أو اختار كل الأقسام.</p>'}
+$('grid').innerHTML=r.map(p=>`<article class="card${p.wide?' wide':''}" style="--c:${p.bg}"><div class="pic" aria-hidden="true">${art(p)}</div><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p>${link(p,'شوف السعر')}<button class="compare-toggle" type="button" aria-pressed="${chosen.has(P.indexOf(p))}" onclick="toggleCompare(${P.indexOf(p)})">${chosen.has(P.indexOf(p))?'✓ في المقارنة':'＋ أضف للمقارنة'}</button></article>`).join('')||'<p class="empty">مفيش نتايج. جرّب كلمة تانية أو اختار كل الأقسام.</p>';renderCompare()}
 $('q').oninput=draw;draw();
 </script>
 </body>
