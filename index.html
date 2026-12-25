@@ -23,6 +23,7 @@ h1 mark{background:var(--yel);padding:0 .4rem;border-radius:.5rem;box-decoration
 .search{display:flex;border:4px solid var(--ink);border-radius:99px;background:#fff;box-shadow:var(--sh);overflow:hidden}
 .search input{flex:1;min-width:0;font:inherit;font-size:1.05rem;border:0;padding:.9rem 1.4rem;background:none;outline:0}
 .search span{background:var(--acc);color:#fff;display:grid;place-items:center;padding:0 1.3rem;font-size:1.3rem}
+.amazon-search{margin-top:1rem;max-width:22rem;background:var(--mint)}.search-note{font-size:.85rem;margin-top:.65rem;max-width:34rem}
 .feat{position:relative;border:4px solid var(--ink);border-radius:2rem;background:var(--sky);padding:1.5rem;box-shadow:8px 8px 0 var(--ink);transform:rotate(1.5deg);display:flex;flex-direction:column;gap:.6rem;min-height:21rem;transition:.3s}
 .feat:hover{transform:rotate(0) scale(1.02)}
 .feat .big{font-size:7rem;text-align:center;line-height:1;margin:.5rem 0}
@@ -63,6 +64,8 @@ footer{background:var(--ink);color:#ddd;padding:1.5rem 0;font-size:.88rem}
 <h1>أحسن ترشيحات <mark>أمازون مصر</mark> في مكان واحد</h1>
 <p class="lead">اخترنا لك منتجات من أمازون مصر: سماعات وساعات وشواحن وجيمنج. دوس على المنتج وشوف السعر الحالي عند أمازون.</p>
 <div class="search"><input id="q" type="search" placeholder="دوّر على سماعة، ساعة، باور بانك…" aria-label="بحث"><span aria-hidden="true">🔍</span></div>
+<a class="btn amazon-search" id="amazonSearch" href="https://www.amazon.eg/?tag=bello0cb-21" target="_blank" rel="sponsored nofollow noopener">ابحث في كل منتجات أمازون مصر ↗</a>
+<p class="search-note">النتائج الفورية هنا من ترشيحات لقطة؛ للبحث عن منتجات إضافية افتح بحث أمازون من الزر.</p>
 </div>
 <article class="feat" id="feat"></article>
 </section>
@@ -114,7 +117,9 @@ function draw(){const q=$('q').value.trim().toLowerCase();
 const r=P.filter(p=>(cur==='الكل'||p.c===cur)&&(p.n+p.c+p.d).toLowerCase().includes(q));
 $('count').textContent=r.length+' منتج';
 $('grid').innerHTML=r.map(p=>`<article class="card${p.wide?' wide':''}" style="--c:${p.bg}"><div class="pic" aria-hidden="true">${art(p)}</div><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p>${link(p,'شوف السعر')}<button class="compare-toggle" type="button" aria-pressed="${chosen.has(P.indexOf(p))}" onclick="toggleCompare(${P.indexOf(p)})">${chosen.has(P.indexOf(p))?'✓ في المقارنة':'＋ أضف للمقارنة'}</button></article>`).join('')||'<p class="empty">مفيش نتايج. جرّب كلمة تانية أو اختار كل الأقسام.</p>';renderCompare()}
-$('q').oninput=draw;draw();
+$('q').oninput=draw;
+$('amazonSearch').addEventListener('click',e=>{const term=$('q').value.trim();if(term){e.currentTarget.href='https://www.amazon.eg/s?k='+encodeURIComponent(term)+'&tag='+TAG;}else{e.currentTarget.href='https://www.amazon.eg/?tag='+TAG;}});
+draw();
 </script>
 </body>
 </html>
